@@ -1,20 +1,32 @@
 name: Update mortgage rate
 on:
   schedule:
-    - cron: "0 17 * * 4"  # Thursday 17:00 UTC, after the usual PMMS release
-    - cron: "0 17 * * 5"  # Friday retry if Thursday's FRED fetch fails
+    # Daily, business days. FRED usually posts the prior business day's
+    # Optimal Blue value about 13:00 UTC. Later runs are retries/catch-ups.
+    - cron: "30 13 * * 1-5"  # 6:30 AM Arizona
+    - cron: "30 16 * * 1-5"  # 9:30 AM Arizona retry
+    - cron: "30 21 * * 1-5"  # 2:30 PM Arizona retry (also catches PMMS Thursday)
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-rate
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 update.py
-      - run: |
+      - name: Fetch rates
+        id: fetch
+        run: python3 update.py || echo "failed=1" >> "$GITHUB_OUTPUT"
+      - name: Commit if changed
+        run: |
           if [ -n "$(git status --porcelain rate.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add rate.json && git commit -m "Update rate.json" && git push
           else echo "no change"; fi
+      - name: Fail loudly if any fetch failed
+        if: steps.fetch.outputs.failed == '1'
+        run: echo "A FRED fetch failed; see the Fetch rates step." && exit 1
