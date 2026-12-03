@@ -1,8 +1,8 @@
 {
  "rate": 7.21,
- "asOf": "2026-11-25",
+ "asOf": "2026-12-03",
  "source": "Freddie Mac PMMS via FRED (MORTGAGE30US)",
- "updated": "2026-12-03T15:57:59Z",
+ "updated": "2026-12-03T18:22:37Z",
  "daily30": 7.26,
  "daily15": 6.57,
  "dailyAsOf": "2026-12-02",
@@ -12,6 +12,6 @@
  "dailyUrl": "https://fred.stlouisfed.org/series/OBMMIC30YF",
  "dailyFrequency": "daily (business days)",
  "pmms_30yr": 7.21,
- "pmms_15yr": 6.54,
- "pmms_date": "2026-11-25"
+ "pmms_15yr": 6.5,
+ "pmms_date": "2026-12-03"
 }
