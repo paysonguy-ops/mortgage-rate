@@ -1,17 +1,17 @@
 {
- "rate": 7.21,
- "asOf": "2026-12-03",
+ "rate": 7.23,
+ "asOf": "2026-12-10",
  "source": "Freddie Mac PMMS via FRED (MORTGAGE30US)",
- "updated": "2026-12-10T04:21:27Z",
- "daily30": 7.24,
- "daily15": 6.48,
- "dailyAsOf": "2026-12-08",
- "daily15AsOf": "2026-12-08",
+ "updated": "2026-12-11T06:42:41Z",
+ "daily30": 7.2,
+ "daily15": 6.54,
+ "dailyAsOf": "2026-12-09",
+ "daily15AsOf": "2026-12-09",
  "dailySource": "Optimal Blue via FRED",
  "dailyCitation": "Optimal Blue, 30-Year Fixed Rate Conforming Mortgage Index [OBMMIC30YF] and 15-Year Fixed Rate Conforming Mortgage Index [OBMMIC15YF], retrieved from FRED, Federal Reserve Bank of St. Louis",
  "dailyUrl": "https://fred.stlouisfed.org/series/OBMMIC30YF",
  "dailyFrequency": "daily (business days)",
- "pmms_30yr": 7.21,
- "pmms_15yr": 6.5,
- "pmms_date": "2026-12-03"
+ "pmms_30yr": 7.23,
+ "pmms_15yr": 6.51,
+ "pmms_date": "2026-12-10"
 }
